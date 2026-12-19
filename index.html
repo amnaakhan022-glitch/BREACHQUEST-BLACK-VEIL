@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLACK VEIL | Cyber Incident Investigation</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="scanline"></div>
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">BV</div>
+            <div>
+                <h2>BLACK VEIL</h2>
+                <span>CYBER INCIDENT RESPONSE SYSTEM</span>
+            </div>
+        </div>
+        <div class="top-status">
+            <span class="live-dot"></span>
+            SIMULATION ENVIRONMENT
+            <span class="top-divider">|</span>
+            INCIDENT BQ-001
+        </div>
+    </header>
+
+    <main id="app">
+        <section class="landing screen">
+            <div class="eyebrow">NEXUS UNIVERSITY OF TECHNOLOGY · SECURITY OPERATIONS CENTER</div>
+            <div class="hero-grid">
+                <div class="hero-copy">
+                    <div class="alert-tag">
+                        <span class="live-dot red"></span>
+                        CRITICAL SECURITY INCIDENT
+                    </div>
+                    <h1>OPERATION<br><span>BLACK VEIL</span></h1>
+                    <p class="hero-description">
+                        An unidentified actor has penetrated the Nexus research network.
+                        Internal files have been altered, restricted accounts accessed,
+                        and suspicious traffic detected.
+                    </p>
+                    <p class="hero-description muted">
+                        Your response team has been assigned to investigate the evidence,
+                        reconstruct the incident, and secure the network.
+                    </p>
+                    <button class="primary-btn" id="startBtn">
+                        INITIALIZE INVESTIGATION <span>→</span>
+                    </button>
+                    <div class="small-note">AUTHORIZED TRAINING SIMULATION · BQ-001</div>
+                </div>
+
+                <div class="hero-panel">
+                    <div class="panel-heading">
+                        <span>THREAT MONITOR</span>
+                        <span class="status-red">● ALERT</span>
+                    </div>
+                    <div class="threat-number">01 <span>ACTIVE INCIDENT</span></div>
+                    <div class="threat-line"></div>
+                    <div class="mini-stat">
+                        <span>NETWORK STATUS</span><strong class="red-text">COMPROMISED</strong>
+                    </div>
+                    <div class="mini-stat">
+                        <span>FILE INTEGRITY</span><strong class="yellow-text">UNDER REVIEW</strong>
+                    </div>
+                    <div class="mini-stat">
+                        <span>IDENTITY STATUS</span><strong class="yellow-text">SUSPICIOUS</strong>
+                    </div>
+                    <div class="mini-stat">
+                        <span>INVESTIGATION</span><strong>NOT STARTED</strong>
+                    </div>
+                    <div class="terminal-preview">
+                        <p>&gt; Initializing SOC environment...</p>
+                        <p>&gt; Loading incident BQ-001...</p>
+                        <p>&gt; Evidence archive detected.</p>
+                        <p class="terminal-danger">&gt; Unauthorized activity confirmed.</p>
+                        <p class="terminal-cursor">_</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gameScreen" class="hidden">
+            <div class="dashboard">
+                <div class="dash-title">
+                    <div>
+                        <div class="eyebrow">SECURITY OPERATIONS CENTER / LIVE CASE</div>
+                        <h2>Incident Investigation</h2>
+                    </div>
+                    <div class="case-chip">CASE BQ-001</div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span>INVESTIGATION STATUS</span>
+                        <strong id="statusText">ACTIVE</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span>STAGES COMPLETED</span>
+                        <strong id="progressText">0 / 5</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span>TEAM SCORE</span>
+                        <strong id="scoreText">0</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span>ELAPSED TIME</span>
+                        <strong id="timerText">00:00</strong>
+                    </div>
+                </div>
+
+                <div class="progress-track">
+                    <div id="progressBar"></div>
+                </div>
+
+                <div class="game-layout">
+                    <aside class="sidebar">
+                        <div class="side-heading">INVESTIGATION FILES</div>
+                        <div id="stageNavigation"></div>
+                        <div class="side-note">
+                            <span class="live-dot"></span>
+                            ENCRYPTED SESSION ACTIVE
+                        </div>
+                        <div class="side-warning">
+                            <strong>RESPONSE TEAM NOTICE</strong>
+                            <p>Do not assume that every log entry is malicious. Verify evidence before making a decision.</p>
+                        </div>
+                    </aside>
+
+                    <section class="workspace">
+                        <div id="puzzleArea"></div>
+                    </section>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <span>BLACK VEIL INCIDENT RESPONSE SIMULATOR</span>
+        <span>EDUCATIONAL PROJECT · FICTIONAL ORGANIZATION</span>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
