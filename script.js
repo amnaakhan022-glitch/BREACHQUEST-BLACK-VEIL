@@ -25,25 +25,25 @@ const stages = [
             <div class="evidence-card">
                 <h3>Evidence A — Intercepted transmission</h3>
                 <p>An unknown user left the following encrypted message in a temporary directory.</p>
-                <p class="code-evidence">GLIGO XLI EVGLMZI VSSQ</p>
-                <p>Message format: alphabetic substitution. Spaces and numbers are unchanged.</p>
+                <p class="code-evidence">PLBWC GLB UJPLFPW ESLG</p>
+                <p>Message format: Vigenere polyalphabetic substitution. Spaces are unchanged.</p>
             </div>
 
             <div class="evidence-card">
                 <h3>Evidence B — Recovered operator note</h3>
-                <p>"The operator used a fixed rotation. The key is the number of sides of the geometric shape used in the university's emergency logo."</p>
-                <p>Recovered note status: PARTIALLY DAMAGED</p>
+                <p>"The operator used the five-letter institutional access tag printed on authorized Nexus evidence labels as the cipher keyword."</p>
+                <p>Recovered note status: AUTHENTICATED FRAGMENT</p>
             </div>
 
             <div class="evidence-card">
-                <h3>Evidence C — Encryption observation</h3>
-                <p>The message uses a Caesar substitution cipher. Each letter has been shifted forward by the same number of positions.</p>
-                <p>To recover the original message, reverse the rotation.</p>
+                <h3>Evidence C — Evidence label registry</h3>
+                <p>Authorized institutional tag: <strong>NEXUS</strong></p>
+                <p>Use this tag as the repeating keyword. In a Vigenere cipher, each plaintext letter is shifted by the alphabet value of the corresponding keyword letter. Repeat the keyword over letters only; do not shift spaces.</p>
             </div>
 
             <div class="evidence-card">
                 <h3>Analyst instruction</h3>
-                <p>Do not guess the plaintext. Determine the rotation from the recovered note, then decode the entire message. Preserve the spaces between words.</p>
+                <p>Decrypt the full transmission using the recovered keyword. Preserve the spaces between words and enter the complete plaintext. This is a Vigenere cipher, not a fixed single-shift cipher.</p>
             </div>
         `,
         task: `
@@ -52,7 +52,7 @@ const stages = [
             <label class="field-label" for="answer">DECRYPTED MESSAGE</label>
             <input id="answer" type="text" placeholder="Enter the message you decoded..." autocomplete="off">
         `,
-        hint: "A square has four sides. The encryption shifted letters forward, so reverse the shift to decrypt the message.",
+        hint: "The keyword is NEXUS. Repeat NEXUS over the letters of the ciphertext, then subtract each keyword letter's alphabet value (A=0). Keep spaces unchanged.",
         validate: () => {
             const value = document.getElementById("answer").value
                 .trim().toLowerCase().replace(/\s+/g, " ");
@@ -225,60 +225,87 @@ const stages = [
         title: "The Forged Authorization",
         category: "DIGITAL SIGNATURES / PUBLIC KEY VERIFICATION",
         difficulty: "DIFFICULTY: VERY HARD",
-        subtitle: "A suspicious authorization message claims to have been approved by the university security office.",
+        subtitle: "A high-priority archive access order claims approval from the Security Office. Verify the signer, key trust and signature before making a decision.",
         evidence: `
             <div class="evidence-card">
-                <h3>Evidence A — Signed message</h3>
+                <h3>Evidence A — Recovered authorization</h3>
                 <p><strong>Message:</strong> Emergency archive access approved.</p>
                 <p><strong>Claimed signer:</strong> Security Office</p>
-                <p><strong>Key ID:</strong> KEY-NX-09</p>
-                <p><strong>Signature status:</strong> Not yet verified</p>
+                <p><strong>Signing key ID:</strong> KEY-NX-09</p>
+                <p><strong>Signature check:</strong> NOT COMPLETED</p>
+                <p class="small-note">The message's claim is not proof that the Security Office actually issued it.</p>
             </div>
 
-            <div class="evidence-card">
+            <div class="evidence-card full">
                 <h3>Evidence B — Trusted certificate registry</h3>
                 <table class="log-table">
-                    <tr><th>KEY ID</th><th>ISSUER</th><th>STATUS</th></tr>
-                    <tr><td>KEY-NX-02</td><td>Nexus Internal CA</td><td>VALID</td></tr>
-                    <tr><td>KEY-NX-04</td><td>Nexus Internal CA</td><td>EXPIRED</td></tr>
-                    <tr><td>KEY-NX-09</td><td>Unknown issuer</td><td>NOT TRUSTED</td></tr>
+                    <tr><th>KEY ID</th><th>REGISTERED OWNER</th><th>ISSUER</th><th>CERTIFICATE STATUS</th></tr>
+                    <tr><td>KEY-NX-02</td><td>Security Office</td><td>Nexus Internal CA</td><td>VALID</td></tr>
+                    <tr><td>KEY-NX-04</td><td>Former IT contractor</td><td>Nexus Internal CA</td><td>EXPIRED</td></tr>
+                    <tr><td>KEY-NX-09</td><td>Unknown identity</td><td>Unknown issuer</td><td>NOT TRUSTED</td></tr>
                 </table>
+                <p>The registry is the approved source for checking the registered owner and trust status of university signing keys.</p>
             </div>
 
             <div class="evidence-card">
                 <h3>Evidence C — Verification procedure</h3>
-                <p>A digital signature is created using the sender's private key and checked using the corresponding public key.</p>
-                <p>The verifier must also establish that the public key belongs to a trusted identity and that its certificate is valid.</p>
+                <p>1. Match the key ID in the message with the certificate registry.</p>
+                <p>2. Confirm that the certificate chains to the Nexus Internal CA and is currently valid.</p>
+                <p>3. Confirm that the registered key owner matches the claimed signer.</p>
+                <p>4. Only then perform the cryptographic signature check with the corresponding public key.</p>
             </div>
 
             <div class="evidence-card">
-                <h3>Evidence D — Security office policy</h3>
-                <p>Only certificates issued by the Nexus Internal CA and currently marked VALID are trusted for security-office authorization.</p>
-                <p>Messages signed with untrusted or expired keys must be rejected.</p>
+                <h3>Evidence D — Security Office policy</h3>
+                <p>Only a currently valid certificate issued by the Nexus Internal CA and registered to the Security Office may be used for Security Office authorization.</p>
+                <p>A message using an untrusted key, or a key registered to a different or unknown identity, must not be accepted as Security Office approval.</p>
+            </div>
+
+            <div class="evidence-card">
+                <h3>Analyst note — Important distinction</h3>
+                <p>A certificate marked VALID means the registered certificate is trusted under the stated policy. It does not automatically prove that a particular message's digital signature is valid.</p>
+                <p>In this simulation, the message uses KEY-NX-09, which is not trusted. Therefore, its claimed Security Office identity cannot be authenticated and the authorization must be rejected. The game does not perform a real cryptographic signature calculation.</p>
             </div>
         `,
         task: `
             <h3>Digital signature verification console</h3>
-            <p>Use the certificate registry and the verification policy. Identify the trusted key and decide whether the recovered authorization should be accepted.</p>
+            <p>Complete the evidence chain. Identify the key actually used by the message, the key registered to the Security Office, determine whether the claimed signer is authenticated, and make the authorization decision.</p>
 
-            <label class="field-label" for="keyAnswer">TRUSTED SECURITY-OFFICE KEY</label>
-            <select id="keyAnswer">
-                <option value="">Select key...</option>
+            <label class="field-label" for="usedKeyAnswer">KEY ID FOUND IN THE RECOVERED MESSAGE</label>
+            <select id="usedKeyAnswer">
+                <option value="">Select key used...</option>
                 <option value="KEY-NX-02">KEY-NX-02</option>
                 <option value="KEY-NX-04">KEY-NX-04</option>
                 <option value="KEY-NX-09">KEY-NX-09</option>
             </select>
 
-            <label class="field-label" for="verdictAnswer">AUTHORIZATION VERDICT</label>
+            <label class="field-label" for="trustedKeyAnswer">KEY REGISTERED TO THE SECURITY OFFICE</label>
+            <select id="trustedKeyAnswer">
+                <option value="">Select registered key...</option>
+                <option value="KEY-NX-02">KEY-NX-02</option>
+                <option value="KEY-NX-04">KEY-NX-04</option>
+                <option value="KEY-NX-09">KEY-NX-09</option>
+            </select>
+
+            <label class="field-label" for="signerAnswer">IS THE CLAIMED SECURITY OFFICE SIGNER AUTHENTICATED BY THIS KEY REGISTRY?</label>
+            <select id="signerAnswer">
+                <option value="">Select finding...</option>
+                <option value="yes">Yes, authenticated</option>
+                <option value="no">No, not authenticated</option>
+            </select>
+
+            <label class="field-label" for="verdictAnswer">FINAL AUTHORIZATION DECISION</label>
             <select id="verdictAnswer">
                 <option value="">Select verdict...</option>
                 <option value="accept">Accept authorization</option>
                 <option value="reject">Reject authorization</option>
             </select>
         `,
-        hint: "The claimed signer used KEY-NX-09. Check whether that key is issued by the trusted internal authority and whether its certificate is valid. A signature alone does not prove identity.",
+        hint: "The message names KEY-NX-09, but the registry identifies KEY-NX-02 as the valid Security Office key. Because KEY-NX-09 has an unknown owner and issuer and is not trusted, the claimed signer is not authenticated. Reject the order.",
         validate: () => {
-            return document.getElementById("keyAnswer").value === "KEY-NX-02" &&
+            return document.getElementById("usedKeyAnswer").value === "KEY-NX-09" &&
+                   document.getElementById("trustedKeyAnswer").value === "KEY-NX-02" &&
+                   document.getElementById("signerAnswer").value === "no" &&
                    document.getElementById("verdictAnswer").value === "reject";
         }
     }
@@ -410,8 +437,9 @@ function checkAnswer() {
             score += 100;
         }
 
-        feedback.textContent =
-            "✓ Evidence accepted. Your investigation findings are consistent with the recovered records.";
+        feedback.textContent = currentStage === 4
+            ? "✓ Evidence accepted. The message uses untrusted KEY-NX-09, whose owner and issuer are unknown. The registry identifies KEY-NX-02 as the valid Security Office key. Therefore, the claimed signer is not authenticated and the authorization must be rejected. This is a simulated certificate-trust assessment, not a real cryptographic signature calculation."
+            : "✓ Evidence accepted. Your investigation findings are consistent with the recovered records.";
 
         feedback.className = "feedback success";
 
@@ -506,7 +534,7 @@ function showFinalReport() {
                 <p><strong>Compromised account:</strong> svc_backup</p>
                 <p><strong>Altered evidence file:</strong> payroll.db</p>
                 <p><strong>Suspicious network source:</strong> 198.51.100.42</p>
-                <p><strong>Forged authorization:</strong> Rejected due to an untrusted signing key</p>
+                <p><strong>Suspicious authorization:</strong> Rejected because it used untrusted KEY-NX-09 instead of the Security Office's registered KEY-NX-02</p>
                 <p><strong>Attacker identity:</strong> Not established by the available evidence</p>
                 <p><strong>Recommended response:</strong> Disable the compromised account, quarantine the altered file, block the suspicious source, rotate affected credentials, and preserve forensic evidence.</p>
             </div>
