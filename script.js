@@ -19,47 +19,61 @@ const stages = [
     {
         title: "The Intercepted Message",
         category: "CRYPTOGRAPHY / CONFIDENTIALITY",
-        difficulty: "DIFFICULTY: MEDIUM",
-        subtitle: "An encrypted message was recovered from a compromised research workstation.",
+        difficulty: "DIFFICULTY: HARD",
+        subtitle: "An encrypted message was recovered from a compromised research workstation. The encryption method and its key are unknown.",
         evidence: `
             <div class="evidence-card">
                 <h3>Evidence A — Intercepted transmission</h3>
                 <p>An unknown user left the following encrypted message in a temporary directory.</p>
                 <p class="code-evidence">PLBWC GLB UJPLFPW ESLG</p>
-                <p>Message format: Vigenere polyalphabetic substitution. Spaces are unchanged.</p>
+                <p>Word spacing has been preserved from the original transmission. No encryption metadata was recovered.</p>
             </div>
 
             <div class="evidence-card">
-                <h3>Evidence B — Recovered operator note</h3>
-                <p>"The operator used the five-letter institutional access tag printed on authorized Nexus evidence labels as the cipher keyword."</p>
-                <p>Recovered note status: AUTHENTICATED FRAGMENT</p>
+                <h3>Evidence B — Frequency analysis report</h3>
+                <p>A comparison from the same workstation shows that an identical plaintext letter did not always produce the same encrypted letter when it appeared at different positions.</p>
+                <p>The analyst ruled out a simple one-alphabet substitution and a single fixed rotation. The pattern suggests that the encryption changes according to a repeating sequence.</p>
             </div>
 
             <div class="evidence-card">
-                <h3>Evidence C — Evidence label registry</h3>
-                <p>Authorized institutional tag: <strong>NEXUS</strong></p>
-                <p>Use this tag as the repeating keyword. In a Vigenere cipher, each plaintext letter is shifted by the alphabet value of the corresponding keyword letter. Repeat the keyword over letters only; do not shift spaces.</p>
+                <h3>Evidence C — Recovered institutional inscription</h3>
+                <p>A damaged note contains the following line from the university's founding inscription:</p>
+                <p class="code-evidence">“A university is the meeting point of people, knowledge, and ideas.”</p>
+                <p>The operator's key was described as the central idea represented by this inscription—not a department number, person's name, or building code.</p>
+            </div>
+
+            <div class="evidence-card">
+                <h3>Evidence D — Analyst observation</h3>
+                <p>The recovered transmission contains alphabetic characters only, with spaces retained. The same repeating sequence was believed to be applied to letters in order; spaces do not consume a position in that sequence.</p>
+                <p>Determine the encryption family from the forensic pattern, infer the key from the institutional evidence, and then recover the message.</p>
             </div>
 
             <div class="evidence-card">
                 <h3>Analyst instruction</h3>
-                <p>Decrypt the full transmission using the recovered keyword. Preserve the spaces between words and enter the complete plaintext. This is a Vigenere cipher, not a fixed single-shift cipher.</p>
+                <p>Do not assume the encryption method or key. Record your conclusions before entering the recovered message. Your answer must include the method, the key, and the complete plaintext.</p>
             </div>
         `,
         task: `
             <h3>Decryption console</h3>
-            <p>Enter the complete recovered message in lowercase. Keep the spaces between words.</p>
+            <p>Submit all three findings. Method and key are checked separately from the recovered message.</p>
+            <label class="field-label" for="cipherAnswer">IDENTIFIED ENCRYPTION METHOD</label>
+            <input id="cipherAnswer" type="text" placeholder="Enter the cipher method you identified..." autocomplete="off">
+            <label class="field-label" for="keyAnswer">RECOVERED KEY</label>
+            <input id="keyAnswer" type="text" placeholder="Enter the inferred key..." autocomplete="off">
             <label class="field-label" for="answer">DECRYPTED MESSAGE</label>
-            <input id="answer" type="text" placeholder="Enter the message you decoded..." autocomplete="off">
+            <input id="answer" type="text" placeholder="Enter the complete message in lowercase..." autocomplete="off">
         `,
-        hint: "The keyword is NEXUS. Repeat NEXUS over the letters of the ciphertext, then subtract each keyword letter's alphabet value (A=0). Keep spaces unchanged.",
+        hint: "A fixed rotation applies the same shift throughout. The forensic report says the substitution changes with position, suggesting a repeating-key method. For the key, interpret the central idea in the university's founding inscription; think of a word meaning a meeting point or connection.",
         validate: () => {
+            const method = document.getElementById("cipherAnswer").value
+                .trim().toLowerCase().replace(/[\s-]+/g, "");
+            const key = document.getElementById("keyAnswer").value.trim().toUpperCase();
             const value = document.getElementById("answer").value
                 .trim().toLowerCase().replace(/\s+/g, " ");
-            return value === "check the archive room";
+            const validMethods = ["vigenere", "vigenerecipher", "vigenère", "vigenèrecipher", "polyalphabetic", "polyalphabeticsubstitution", "repeatingkeypolyalphabetic"];
+            return validMethods.includes(method) && key === "NEXUS" && value === "check the archive room";
         }
     },
-
     {
         title: "The Identity Breach",
         category: "AUTHENTICATION / ACCESS CONTROL",
